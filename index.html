@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NesieCoach - Қаржылық Сауаттылық</title>
+    <style>
+        /* --- МИНИМАЛИСТІК ЖЫЛЫ ПАЛИТРА --- */
+        :root {
+            --bg-color: #FFFCF8; /* Өте ашық крем түсі */
+            --card-bg: #FFFFFF; /* Таза ақ */
+            --primary-color: #C87965; /* Жұмсақ, талғампаз терракота */
+            --secondary-color: #EAD2AC; /* Құм түстес бежевый */
+            --text-dark: #2D3142; /* Жұмсақ қара-сұр */
+            --text-light: #7E8494; /* Орташа сұр */
+            --accent-green: #96BDAD; /* Жұмсақ жалбыз түсі */
+            --accent-red: #D99E96; /* Жұмсақ қызыл */
+            /* Өте нәзік, заманауи көлеңке */
+            --shadow-soft: 0 10px 40px rgba(200, 121, 101, 0.08);
+            --shadow-hover: 0 15px 50px rgba(200, 121, 101, 0.12);
+            --border-radius: 24px;
+        }
+
+        /* --- БАЗАЛЫҚ БАПТАУЛАР --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            /* Заманауи жүйелік қаріптер жиынтығы */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+            font-weight: 400;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* --- АНИМАЦИЯЛАР (Өзгеріссіз қалды) --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate { animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        /* --- HEADER --- */
+        header {
+            /* Градиенттің орнына таза фон */
+            background-color: var(--bg-color);
+            padding: 80px 20px 60px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            /* Тақырыптың астына нәзік сызық */
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        p.subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 550px;
+            margin: 25px auto 0;
+            font-weight: 400;
+        }
+
+        /* --- CONTAINER --- */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* --- STATS GRID --- */
+        .stats-section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: var(--text-dark);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 80px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 35px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            transition: all 0.3s ease;
+            /* Жоғарғы жақтағы қалың сызық алынып тасталды, минималистік стиль */
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 8px;
+            line-height: 1.1;
+        }
+
+        .stat-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* --- TEXT SECTIONS --- */
+        .content-section {
+            background: var(--card-bg);
+            padding: 50px; /* Көбірек бос орын */
+            border-radius: var(--border-radius);
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        h2 {
+            color: var(--text-dark);
+            /* Сол жақ шекара алынып тасталды */
+            border-left: none;
+            padding-left: 0;
+            margin-bottom: 25px;
+            font-size: 1.75rem;
+            position: relative;
+        }
+        
+        /* Тақырыптарға нәзік акцент */
+        h2::before {
+             content: '';
+             position: absolute;
+             left: 0;
+             top: -10px;
+             width: 30px;
+             height: 2px;
+             background-color: var(--primary-color);
+        }
+
+        h3 {
+            color: var(--text-dark); /* Негізгі мәтін түсіне өзгертілді */
+            font-size: 1.3rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 30px;
+            color: var(--text-dark);
+        }
+
+        /* Үлкен нүктенің орнына ұқыпты кішкентай дөңгелек */
+        li::before {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        /* --- DATA HIGHLIGHT BOX (Минималистік) --- */
+        .data-highlight {
+            background-color: #FFFCF8; /* Фон түсімен бірдей дерлік */
+            border: 1px solid var(--secondary-color); /* Жіңішке сызық */
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin: 30px 0;
+        }
+
+        /* --- PRO/CON SECTIONS (Жаңартылған) --- */
+        .pro-con-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Қатты түсті фондар алынып тасталды. Таза стиль. */
+        .pro-card h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .pro-card.pros h3 { color: var(--accent-green); }
+        .pro-card.cons h3 { color: var(--accent-red); }
+
+        .pro-card.pros li::before { background-color: var(--accent-green); }
+        .pro-card.cons li::before { background-color: var(--accent-red); }
+
+
+        /* --- CONCLUSION SECTION --- */
+        /* Градиенттің орнына жұмсақ, тұтас түс */
+        .conclusion-section {
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .conclusion-section h2 {
+             color: white;
+        }
+        .conclusion-section h2::before {
+            background-color: var(--secondary-color);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .conclusion-section li { color: white; }
+        .conclusion-section li::before { background-color: white; }
+
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 60px;
+        }
+
+        .logo-footer {
+            font-weight: 800;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            header { padding: 60px 15px 40px; }
+            .content-section { padding: 30px 20px; }
+            .stats-grid { grid-template-columns: 1fr; }
+             .stat-number { font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="animate">
+        <h1>NesieCoach</h1>
+        <p class="subtitle">Қаржылық сауаттылық — тұрақты болашақтың кепілі. Ақшаны дұрыс басқаруды қарапайым тілде үйреніңіз.</p>
+    </header>
+
+    <div class="container">
+
+        <h2 class="stats-section-title animate delay-1">2024 Жылғы Несие Нарығы</h2>
+        <div class="stats-grid">
+            <div class="stat-card animate delay-1">
+                <span class="stat-number">31.5 трлн ₸</span>
+                <span class="stat-desc">Несие портфелінің жалпы көлемі (Қыркүйек 2024)</span>
+            </div>
+            <div class="stat-card animate delay-2">
+                <span class="stat-number">8.9 млн</span>
+                <span class="stat-desc">Несие алушы адам саны (БКБ деректері)</span>
+            </div>
+            <div class="stat-card animate delay-3">
+                <span class="stat-number">92.3%</span>
+                <span class="stat-desc">Жұмыс күшінің несиелік міндеттемесі бар бөлігі</span>
+            </div>
+            <div class="stat-card animate delay-3">
+                <span class="stat-number">+21.8%</span>
+                <span class="stat-desc">Өткен жылмен салыстырғандағы өсім</span>
+            </div>
+        </div>
+
+        <section class="content-section animate delay-2">
+            <h2>Халықтың несиелік жағдайы</h2>
+            <div class="data-highlight">
+                <p><strong>Жалпы көрініс:</strong> 18,3 млн қазақстандықтың 13,7 млн-ында тиісті шектеулер бар. Еңбекке қабілетті жұмыс күші 9,7 миллион адам болса, оның басым бөлігінің мойнында қаржылық міндеттемелер бар.</p>
+            </div>
+            <ul>
+                <li><strong>250 000 адам:</strong> Несие төлеу мерзімі өтіп кеткендер.</li>
+                <li><strong>5.3 млн:</strong> 15 жасқа дейінгі балалар.</li>
+                <li><strong>2.1 млн:</strong> Зейнеткерлер.</li>
+                <li><strong>500 000:</strong> Студенттер.</li>
+                <li><strong>2.1 млн:</strong> Өзін-өзі жұмыспен қамтығандар.</li>
+            </ul>
+            <p style="margin-top: 20px; font-size: 0.9rem; color: var(--text-light);">Дереккөз: Ұлттық Банк және Бірінші кредиттік бюро (BAQ.KZ).</p>
+        </section>
+
+        <div class="pro-con-grid animate delay-2">
+            <section class="content-section">
+                <h2>1. Жоба туралы</h2>
+                <p>Қаржылық сауаттылық – қазіргі қоғамда әр адамға қажет негізгі дағды. Ақшаны басқару, шығынды жоспарлау және дұрыс қаржы шешімдерін қабылдау үшін түсінікті әрі сенімді ақпарат қажет. Біздің сайт осы білімді қарапайым түрде ұсынады.</p>
+            </section>
+            <section class="content-section">
+                <h2>2. Мақсаты</h2>
+                <p>Сайттың мақсаты – несие алу процесін түсінікті етіп көрсету, қаржылық сауаттылықты арттыру және қарыз алуда дұрыс таңдау жасауға қолдау көрсету. Пайдаланушы тәуекелдер мен артық шығыннан сақтану тәсілдері туралы ақпарат алады.</p>
+            </section>
+        </div>
+
+
+        <section class="content-section animate delay-2">
+            <h2>3. Мәселенің өзектілігі</h2>
+            <p>Қазақстанда несиеге тәуелділік жыл сайын артып келеді. Көптеген азаматтар табыстың тұрақсыздығы, инфляция және қаржылық сауаттың төмендігі салдарынан несиені ойланып алмайды.</p>
+            
+            <h3>Негізгі себептер:</h3>
+            <ul>
+                <li>Қаржы шарттарын толық оқымау және түсінбеу.</li>
+                <li>Импульсивті шешімдер мен тез ақшаға тәуелділік.</li>
+                <li>Микрокредит ұйымдарының жоғары пайыздары.</li>
+                <li>Инфляция және табыстың тұрақсыздығы.</li>
+                <li>Қаржылық білімнің жеткіліксіздігі.</li>
+                <li>Тәуекелдерді бағаламау және жоспарсыз қарыз алу.</li>
+            </ul>
+        </section>
+
+        <div class="pro-con-grid animate delay-3">
+            <section class="content-section pro-card pros">
+                <h3>Артықшылықтары</h3>
+                <ul>
+                    <li>Барлық ақпарат бір жерде жинақталған.</li>
+                    <li>Қарапайым, түсінікті тіл.</li>
+                    <li>Қаржылық мәдениетті қалыптастырады.</li>
+                    <li>Қате шешімдердің алдын алуға көмектеседі.</li>
+                    <li>Толықтай тегін және қолжетімді.</li>
+                </ul>
+            </section>
+            <section class="content-section pro-card cons">
+                <h3>Кемшіліктері</h3>
+                <ul>
+                    <li>Жеке жағдайға нақты кеңес бере алмайды.</li>
+                    <li>Ақпаратты жиі жаңарту қажет.</li>
+                    <li>Кей ситуациялар тек маманмен шешіледі.</li>
+                    <li>Экономикалық өзгерістерді болжау қиын.</li>
+                </ul>
+            </section>
+        </div>
+
+        <section class="content-section animate delay-3">
+            <h2>7. Ұсынылатын Шешімдер</h2>
+            <ul>
+                <li>Несие алмас бұрын табыс пен шығынды нақты есептеу.</li>
+                <li>Төтенше жағдай қорын құру (қаржылық жастықша).</li>
+                <li>Несие шарттарын толық түсіндіруді талап ету.</li>
+                <li>Мектеп, колледж, ЖОО-ларда қаржылық сауаттылық курстарын енгізу.</li>
+                <li>Артық несие беруді шектеу және қайта қаржыландыруды қарастыру.</li>
+                <li>Алаяқтықтан қорғану шараларын күшейту.</li>
+                <li>Бюджет жүргізу әдетін қалыптастыру.</li>
+            </ul>
+        </section>
+
+        <section class="content-section conclusion-section animate delay-3">
+            <h2>8. Қорытынды</h2>
+            <p>Несие – дұрыс қолданылса мүмкіндік, дұрыс түсінілмесе ауыр жүкке айналады. Бұл сайт пайдаланушыларға жауапты қаржылық шешім қабылдауға, бюджетін тиімді басқаруға және тәуекелдерді болдырмауға көмектеседі. Қаржылық сауаттылықты арттыру арқылы қоғамның жалпы қаржы мәдениеті де жақсарады.</p>
+        </section>
+
+    </div>
+
+    <footer>
+        <span class="logo-footer">NesieCoach</span>
+        <p>&copy; 2024 Қаржылық сауаттылық жобасы. Барлық құқықтар қорғалған.</p>
+    </footer>
+
+</body>
+</html>
